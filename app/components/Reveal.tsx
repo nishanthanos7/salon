@@ -15,7 +15,7 @@ export default function Reveal({
   delay = 0,
   as = "div",
 }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<Element | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -36,11 +36,10 @@ export default function Reveal({
     return () => io.disconnect();
   }, []);
 
-  const Tag = as as keyof React.JSX.IntrinsicElements;
+  const Tag = as as any;
   return (
     <Tag
-      // @ts-expect-error - generic ref typing on dynamic tag
-      ref={ref}
+      ref={ref as any}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
